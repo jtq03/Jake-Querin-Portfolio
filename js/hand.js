@@ -67,9 +67,7 @@ export function write(host, lines, { delay = 0, speed = 1, halo = '', underline 
   return end;
 }
 
-// Fits a note to a card: penned when it is short, set in type when it is not.
-export function fill(host, text, w, h, { instant = false } = {}) {
-  host.stopWriting?.();
-  if (text.length <= 110) { let s = Math.min(38, h * .3), ls; do ls = wrap(text, w * .96, s -= 1); while (s > 13 && ls.length * s * 1.3 > h * .9); write(host, ls.map(t => ({ text: t, size: s, lead: .32 })), { instant, within: 500 + text.length * 18, label: text }); return; }
-  const p = document.createElement('p'); p.textContent = text; host.replaceChildren(p); let s = 30; do p.style.fontSize = --s + 'px'; while (s > 13 && p.offsetHeight > h);
+// Sets a note in type and shrinks it only if it would not fit. Posters are set as large as the card allows.
+export function fill(host, text, w, h, big = 20) {
+  const p = document.createElement('p'); p.textContent = text; host.replaceChildren(p); let s = big + 1; do p.style.fontSize = --s + 'px'; while (s > 13 && (p.offsetHeight > h || p.scrollWidth > w + 1));
 }

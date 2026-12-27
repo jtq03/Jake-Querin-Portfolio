@@ -33,7 +33,6 @@
    "artist": "Dijon",
    "video": "mrUE3al1XJ8",
    "fallback": "DN-73CtVm8o",
-   "fallbackLabel": "Live on SNL",
    "album": "Baby",
    "cover": "media/covers/baby.webp",
    "color": "#3f3f3f",
@@ -106,10 +105,287 @@
    "title": "Imaan",
    "artist": "Mustafa",
    "video": "C07xfDB40tQ",
-   "extra": true,
    "album": "Dunya",
    "cover": "media/covers/dunya.webp",
    "color": "#0f6b47",
+   "on": "#f4f4f1"
+  },
+  {
+   "title": "Japanese Denim",
+   "artist": "Daniel Caesar",
+   "video": "4MXruqqZb8Q",
+   "fallback": "pjcwROEcksg",
+   "album": "Get You",
+   "cover": "media/covers/get-you.webp",
+   "color": "#615a4f",
+   "on": "#f4f4f1"
+  },
+  {
+   "title": "I’ll Be There",
+   "artist": "Bon Iver",
+   "video": "ZSkXZ6zz5PQ",
+   "fallback": "m1tZUp9gR04",
+   "album": "SABLE, fABLE",
+   "cover": "media/covers/sable-fable.webp",
+   "color": "#fe947e",
+   "on": "#141413"
+  },
+  {
+   "title": "She Knows Too Much (feat. Mac Miller)",
+   "artist": "Thundercat",
+   "video": "lr6_UFA3v3A",
+   "fallback": "3APvI_L6yJI",
+   "album": "Distracted",
+   "cover": "media/covers/distracted.webp",
+   "color": "#cdccca",
+   "on": "#141413"
+  },
+  {
+   "title": "Suspended",
+   "artist": "Sampha",
+   "video": "3SlvAyvmEE8",
+   "fallback": "bYqELvCxJEE",
+   "album": "Lahai",
+   "cover": "media/covers/lahai.webp",
+   "color": "#87603a",
+   "on": "#f4f4f1"
+  },
+  {
+   "title": "Hands",
+   "artist": "Mac Miller",
+   "video": "m2tJJlSlUfk",
+   "fallback": "IHJWYamH5SA",
+   "album": "Circles",
+   "cover": "media/covers/circles.webp",
+   "color": "#b4b4b0",
+   "on": "#141413"
+  },
+  {
+   "title": "I Need a Forest Fire (feat. Bon Iver)",
+   "artist": "James Blake",
+   "video": "LGPNEsr0MtI",
+   "fallback": "sAJgs1P-uUE",
+   "album": "The Colour in Anything",
+   "cover": "media/covers/the-colour-in-anything.webp",
+   "color": "#c5cbb8",
+   "on": "#141413"
+  },
+  {
+   "title": "Root of All Evil",
+   "artist": "Daniel Caesar",
+   "video": "kzVlinDTtNE",
+   "fallback": "sAEyT0-hgnY",
+   "album": "Son Of Spergy",
+   "cover": "media/covers/son-of-spergy.webp",
+   "color": "#77242b",
+   "on": "#f4f4f1"
+  },
+  {
+   "title": "Baby Blue",
+   "artist": "Daniel Caesar",
+   "video": "8rd1hDqy5nM",
+   "fallback": "vB5OUOLbTkQ",
+   "album": "Son Of Spergy",
+   "cover": "media/covers/son-of-spergy.webp",
+   "color": "#77242b",
+   "on": "#f4f4f1"
+  },
+  {
+   "title": "CRUCIFY ME",
+   "artist": "BROCKHAMPTON",
+   "video": "M7mQMCY5gbQ",
+   "fallback": "l1orCpqpqXA",
+   "album": "TM",
+   "cover": "media/covers/tm.webp",
+   "color": "#e6e4db",
+   "on": "#141413"
+  },
+  {
+   "title": "WHAT’S THE OCCASION?",
+   "artist": "BROCKHAMPTON",
+   "video": "3PYVpSlGPNc",
+   "fallback": "aAjfDCqe_cc",
+   "album": "ROADRUNNER",
+   "cover": "media/covers/roadrunner.webp",
+   "color": "#649cbe",
+   "on": "#141413"
+  },
+  {
+   "title": "Baby!",
+   "artist": "Dijon",
+   "video": "cmASV-d60UM",
+   "fallback": "TORQHzYF1NU",
+   "album": "Baby",
+   "cover": "media/covers/baby.webp",
+   "color": "#3f3f3f",
+   "on": "#f4f4f1"
+  },
+  {
+   "title": "Bad Religion",
+   "artist": "Frank Ocean",
+   "video": "JMpypbtrcCg",
+   "fallback": "ibGCcnXqc4E",
+   "album": "channel ORANGE",
+   "cover": "media/covers/channel-orange.webp",
+   "color": "#f37521",
+   "on": "#141413"
+  },
+  {
+   "title": "Lost",
+   "artist": "Frank Ocean",
+   "video": "J3DWAJGaf7o",
+   "fallback": "SF8qsICGoTo",
+   "album": "channel ORANGE",
+   "cover": "media/covers/channel-orange.webp",
+   "color": "#f37521",
+   "on": "#141413"
+  },
+  {
+   "title": "Forrest Gump",
+   "artist": "Frank Ocean",
+   "video": "BqSro-8_gpU",
+   "fallback": "sDzwG0mlM-o",
+   "album": "channel ORANGE",
+   "cover": "media/covers/channel-orange.webp",
+   "color": "#f37521",
+   "on": "#141413"
+  },
+  {
+   "title": "White Ferrari",
+   "artist": "Frank Ocean",
+   "video": "ToO4VFCoR7U",
+   "fallback": "Dlz_XHeUUis",
+   "album": "Blonde",
+   "cover": "media/covers/blonde.webp",
+   "color": "#594138",
+   "on": "#f4f4f1"
+  },
+  {
+   "title": "Everything Is Peaceful Love",
+   "artist": "Bon Iver",
+   "video": "yaPX-i1TjCc",
+   "fallback": "XtUWyLOKodA",
+   "album": "SABLE, fABLE",
+   "cover": "media/covers/sable-fable.webp",
+   "color": "#fe947e",
+   "on": "#141413"
+  },
+  {
+   "title": "gloria",
+   "artist": "Kendrick Lamar",
+   "video": "rbSENSGMmCQ",
+   "fallback": "oBcZSHdGmR8",
+   "album": "GNX",
+   "cover": "media/covers/gnx.webp",
+   "color": "#5e6165",
+   "on": "#f4f4f1"
+  },
+  {
+   "title": "heart pt. 6",
+   "artist": "Kendrick Lamar",
+   "video": "HFwqHVxBXao",
+   "fallback": "wIz-a0qNDtE",
+   "album": "GNX",
+   "cover": "media/covers/gnx.webp",
+   "color": "#5e6165",
+   "on": "#f4f4f1"
+  },
+  {
+   "title": "Count Me Out",
+   "artist": "Kendrick Lamar",
+   "video": "NXi9scTzyxM",
+   "fallback": "5GhhVHpPR_M",
+   "album": "Mr. Morale & The Big Steppers",
+   "cover": "media/covers/mr-morale-the-big-steppers.webp",
+   "color": "#6b3917",
+   "on": "#f4f4f1"
+  },
+  {
+   "title": "CYANIDE",
+   "artist": "Daniel Caesar",
+   "video": "Jnm3ukzmJe4",
+   "album": "CASE STUDY 01",
+   "cover": "media/covers/case-study-01.webp",
+   "color": "#6587a4",
+   "on": "#141413"
+  },
+  {
+   "title": "Funny Papers",
+   "artist": "Mac Miller",
+   "video": "IMUNeQ3W2ew",
+   "fallback": "hrdnb-363mg",
+   "album": "Balloonerism",
+   "cover": "media/covers/balloonerism.webp",
+   "color": "#2f5da8",
+   "on": "#f4f4f1"
+  },
+  {
+   "title": "Day One (feat. Dijon & Flock of Dimes)",
+   "artist": "Bon Iver",
+   "video": "jd2bebzkPS0",
+   "fallback": "KLIDaQcaVdY",
+   "album": "SABLE, fABLE",
+   "cover": "media/covers/sable-fable.webp",
+   "color": "#fe947e",
+   "on": "#141413"
+  },
+  {
+   "title": "Rearrange My World",
+   "artist": "Daniel Caesar & Rex Orange County",
+   "video": "mZOf5_rIfK4",
+   "fallback": "CqgBDzKYf9I",
+   "album": "Rearrange My World",
+   "cover": "media/covers/rearrange-my-world.webp",
+   "color": "#6a6a6a",
+   "on": "#f4f4f1"
+  },
+  {
+   "title": "Pluto Projector",
+   "artist": "Rex Orange County",
+   "video": "Pi9J4epTWGM",
+   "fallback": "SdKZajZ59uA",
+   "album": "Pony",
+   "cover": "media/covers/pony.webp",
+   "color": "#c18c70",
+   "on": "#141413"
+  },
+  {
+   "title": "Buttons",
+   "artist": "Steve Lacy",
+   "video": "hJQJakOsLTY",
+   "fallback": "YNEq7cZXroM",
+   "album": "Gemini Rights",
+   "cover": "media/covers/gemini-rights.webp",
+   "color": "#0569b5",
+   "on": "#f4f4f1"
+  },
+  {
+   "title": "Rick’s Piano",
+   "artist": "Mac Miller",
+   "video": "xl57ANUPqq8",
+   "fallback": "Hn7qMmCmNqs",
+   "album": "Balloonerism",
+   "cover": "media/covers/balloonerism.webp",
+   "color": "#2f5da8",
+   "on": "#f4f4f1"
+  },
+  {
+   "title": "Indecision (feat. Daniel Caesar)",
+   "artist": "Rex Orange County",
+   "video": "uh0SpzMsZAs",
+   "fallback": "7-j67kB_MzM",
+   "album": "Dream Fatigue",
+   "cover": "media/covers/dream-fatigue.webp",
+   "color": "#383225",
+   "on": "#f4f4f1"
+  },
+  {
+   "title": "The Colosseum (feat. Mustafa)",
+   "artist": "Rex Orange County",
+   "video": "snuQpLoZKhI",
+   "album": "Dream Fatigue",
+   "cover": "media/covers/dream-fatigue.webp",
+   "color": "#383225",
    "on": "#f4f4f1"
   }
  ]

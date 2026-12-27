@@ -10,7 +10,7 @@ const grow = t => { t.style.height = 'auto'; t.style.height = t.scrollHeight + '
 export default {
   root,
   enter() {
-    root.innerHTML = `<div class="nhead"><h1>Notebook</h1><p>Write as you would talk. For a place, leave a blank line between thoughts and each one becomes its own note, scattered among the photos. It shows up on the site as soon as you type. When you are done, copy the notes and send them to Claude, or paste them over <code>content/notes.txt</code>.</p></div>
+    root.innerHTML = `<div class="nhead"><h1>Notebook</h1><p>Write as you would talk. For a place, leave a blank line between thoughts and each one becomes its own note, scattered among the photos. Start one with <code>! </code> to turn it into a poster, one per place at most. It shows up on the site as soon as you type. When you are done, copy the notes and send them to Claude, or paste them over <code>content/notes.txt</code>.</p></div>
       <div class="nbar"><span class="count"></span><span class="said" role="status"></span><button class="btn main" data-a="copy">Copy notes</button></div>
       <h2>About you and the music</h2>${about.map(([k, q]) => row(k, q)).join('')}
       ${places.map(p => `<h2>${esc(p.short)}</h2>${row(p.id, 'What do you remember?')}<details><summary>Tie a note to one photo</summary>${p.photos.map((q, i) => row(q.key, `Photo ${i + 1}`, `<img src="${q.sm}" loading="lazy" alt="">`)).join('')}</details>`).join('')}

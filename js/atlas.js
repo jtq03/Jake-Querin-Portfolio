@@ -1,8 +1,8 @@
-import { mapped as places, bounds, placeOf, ROOT } from './data.js';
+import { mapped as places, bounds, placeOf, inkOf } from './data.js';
 import { $, $$, el, clamp, lerp, touch, calm, index, Spring } from './util.js';
 import { write, measure, fill } from './hand.js';
 import { box } from './box.js';
-import { story } from './notes.js';
+import { story, callout } from './notes.js';
 import { tour, next } from './tour.js';
 const root = $('#atlas'), pins = $('.pins', root), sheet = $('.place', root), strip = $('.strip', root), nav = $('.index', root);
 let map, list, open = null, nodes = [], go, loaded = new Set(), detail = {}, live = false, layRaf = 0;
@@ -79,6 +79,7 @@ async function build() {
   map.on('style.load', () => map.addLayer(screen));
   map.on('render', () => { if (!layRaf) layRaf = requestAnimationFrame(pinsUp); });
   map.on('moveend', near);
+  map.on('dragstart', e => { if (open && e.originalEvent) shut(); }); map.on('click', () => { if (open) shut(); }); // touching the map puts the place away and leaves you where you are
   places.forEach(p => {
     const ps = p.photos, lead_ = ps.find(x => x.id === p.cover) || ps[0], more = ps.filter(x => x !== lead_), a = el('a', 'pin', `<b></b><b style="background-image:url(${lead_.sm})"></b><b></b>`), lead = el('div', 'lead'), dot = el('div', 'dot');
     a.href = '#' + p.id; a.setAttribute('aria-label', p.label); pins.append(lead, dot, a);
@@ -103,9 +104,9 @@ function pinsUp(now) {
   const fan = clamp((z - 4.4) / 3) * S * .62;
   // towns that land almost on top of each other share the first one's pin until you zoom in
   const spots = new Map(nodes.map(n => [n, at(n.p.at)])), up = [], first = n => n.hot ? 0 : n.p.id === held ? 1 : 2;
-  for (const n of [...nodes].sort((a, b) => first(a) - first(b))) { const q = spots.get(n), was = n.folded; n.folded = !n.hot && up.some(o => Math.hypot(o.x - q.x, o.y - q.y) < S * .24); if (!n.folded && !n.hot) up.push(q); if (was !== n.folded) for (const e of [n.a, n.lead]) e.classList.toggle('folded', n.folded); }
-  const T = nodes.filter(n => !n.folded).map(n => { const q = spots.get(n); return { n, ax: q.x, ay: q.y, x: q.x, y: q.y - S * .95, r: S * .56 }; });
-  for (const n of nodes) if (n.folded) { const q = spots.get(n); n.x = n.y = 0; n.dot.style.display = ''; n.dot.style.transform = `translate(${q.x}px,${q.y}px)`; }
+  for (const n of [...nodes].sort((a, b) => first(a) - first(b))) { const q = spots.get(n), was = n.folded; n.folded = z < 9 && !n.hot && up.some(o => Math.hypot(o.x - q.x, o.y - q.y) < S * .24); if (!n.folded && !n.hot) up.push(q); if (was !== n.folded) for (const e of [n.a, n.lead]) e.classList.toggle('folded', n.folded); }
+  const off = n => n.folded || n.p === open, T = nodes.filter(n => !off(n)).map(n => { const q = spots.get(n); return { n, ax: q.x, ay: q.y, x: q.x, y: q.y - S * .95, r: S * .56 }; });
+  for (const n of nodes) if (off(n)) { const q = spots.get(n); n.x = n.y = 0; n.dot.style.display = ''; n.dot.style.transform = `translate(${q.x}px,${q.y}px)`; }
   for (let k = 0; k < 40; k++) for (let i = 0; i < T.length; i++) for (let j = i + 1; j < T.length; j++) {
     const a = T[i], b = T[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, m = S * 1.22; if (d < m) { const s = (m - d) / d / 2; a.x -= dx * s; a.y -= dy * s; b.x += dx * s; b.y += dy * s; } }
   for (const t of T) {
@@ -117,7 +118,7 @@ function pinsUp(now) {
     n.dot.style.transform = `translate(${t.ax}px,${t.ay}px)`; n.lead.style.width = Math.hypot(n.x, n.y) + 'px'; n.lead.style.transform = `translate(${t.ax}px,${t.ay}px) rotate(${Math.atan2(n.y, n.x)}rad)`;
   }
   // town names, biggest first, dropped where they would touch each other or a pin
-  const put = nodes.map(n => { const q = at(n.p.at); return [q.x - 10, q.y - 10, q.x + 10, q.y + 10]; }), floor = H - (open ? sheet.offsetHeight : 0);
+  const put = nodes.map(n => { const q = at(n.p.at); return off(n) ? [q.x - 10, q.y - 10, q.x + 10, q.y + 10] : [q.x + n.x - S / 2, q.y + n.y - S / 2, q.x + n.x + S / 2, q.y + 10]; }), floor = H - (open ? sheet.offsetHeight : 0);
   for (const t of towns) {
     const q = at(t.at); let ok = z > 8.6 && q.x > 0 && q.x < W && q.y > 90 && q.y < floor - 10;
     if (ok) { t.w ||= (t.e.style.display = '', t.e.offsetWidth); const r = [q.x - t.w / 2, q.y - 12, q.x + t.w / 2, q.y + 12]; ok = r[0] > 4 && r[2] < W - 4 && !put.some(b => r[0] < b[2] + 16 && r[2] > b[0] - 16 && r[1] < b[3] + 12 && r[3] > b[1] - 12); if (ok) { put.push(r); t.e.style.transform = `translate(${r[0]}px,${r[1]}px)`; } }
@@ -141,31 +142,34 @@ async function street(p) { // roads, shoreline and town names load only for plac
 }
 let worldWater = [];
 // zooming in far enough by hand opens the place; zooming back out closes it
-function near(e) { if (!live || tour.live || !e.originalEvent) return; const z = map.getZoom();
+let deep = false;
+function near(e) { const z = map.getZoom(), was = deep; deep = z > 8; if (!live || tour.live || !e.originalEvent) return;
   if (open && z < 7.2) return go('map', true);
-  if (!open && z > 8) { const mid = n => { const q = at(n.p.at); return Math.hypot(q.x - innerWidth / 2, q.y - innerHeight / 2); }, n = [...nodes].sort((a, b) => mid(a) - mid(b)).find(n => { const q = at(n.p.at); return q.x > innerWidth * .1 && q.x < innerWidth * .9 && q.y > 0 && q.y < innerHeight; }); if (n) { quiet = true; go(n.p.id, true); } } }
-let quiet = false, seen;
+  if (!open && deep && !was) { const mid = n => { const q = at(n.p.at); return Math.hypot(q.x - innerWidth / 2, q.y - innerHeight / 2); }, n = [...nodes].sort((a, b) => mid(a) - mid(b)).find(n => { const q = at(n.p.at); return q.x > innerWidth * .1 && q.x < innerWidth * .9 && q.y > 0 && q.y < innerHeight; }); if (n) { quiet = true; go(n.p.id, true); } } }
+let quiet = false, stay = false;
+const shut = () => { stay = true; go('map', true); };
 function show(p) {
-  open = p; root.classList.toggle('opened', !!p); sheet.classList.toggle('open', !!p); sheet.inert = !p; $('.hand', sheet).stopWriting?.(); $('.hand', sheet).replaceChildren();
+  open = p; nodes.forEach(n => { for (const e of [n.a, n.lead]) e.classList.toggle('mine', n.p === p); }); root.classList.toggle('opened', !!p); sheet.classList.toggle('open', !!p); sheet.inert = !p; $('.hand', sheet).stopWriting?.(); $('.hand', sheet).replaceChildren();
   $('.head .all', sheet).onclick = () => { box.from = p?.id; };
   if (!p) return; list.reset(); street(p);
   { const h = $('.hand', sheet), t = touch.matches; write(h, [{ text: p.short, size: Math.min(t ? 60 : 118, innerWidth * (t ? .5 : .55) / measure(p.short)) }], { delay: 420, halo: '#f4f4f1', underline: !t, label: p.label, speed: 1.25 }); }
-  const [first, ...rest] = story(p.id), n = $('.about', sheet); n.textContent = first || ''; n.hidden = !first;
+  const loud = callout(p.id), [first, ...rest] = story(p.id).filter(t => t !== loud), n = $('.about', sheet); n.textContent = first || ''; n.hidden = !first;
   // the other notes are spread evenly between the photos
   const P = p.photos.length, after = new Map(rest.slice(0, P).map((t, j, a) => [Math.floor((j + 1) * P / (a.length + 1) - 1e-6), j]));
-  strip.innerHTML = p.photos.map((q, i) => `<a href="#${p.id}" style="aspect-ratio:${q.r}" draggable="false"><img src="${q.sm}" alt="${p.label}, photo ${i + 1}" draggable="false"${i > 8 ? ' loading="lazy"' : ''}></a>` + (after.has(i) ? `<div class="card-note" data-t="${after.get(i)}"></div>` : '')).join(''); strip.scrollLeft = 0;
-  const cards = $$('a', strip), H = cards[0].clientHeight; seen?.disconnect(); seen = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; seen.unobserve(e.target); const c = e.target; fill(c, rest[c.dataset.t], c.clientWidth - 36, H - 36); }), { root: strip, threshold: .3 });
-  $$('.card-note', strip).forEach(c => { c.style.width = Math.min(innerWidth * .8, clamp(190 + rest[c.dataset.t].length * 1.1, 260, 460)) + 'px'; seen.observe(c); });
+  strip.innerHTML = p.photos.map((q, i) => `<a href="#${p.id}" style="aspect-ratio:${q.r}" draggable="false"><img src="${q.sm}" alt="${p.label}, photo ${i + 1}" draggable="false"${i > 8 ? ' loading="lazy"' : ''}></a>` + (after.has(i) ? `<div class="card-note" data-t="${after.get(i)}"></div>` : '')).join('') + (loud ? '<div class="card-note"></div>' : ''); strip.scrollLeft = 0; // the callout closes the strip
+  const cards = $$('a', strip), H = cards[0].clientHeight;
+  $$('.card-note', strip).forEach(c => { const L = !c.dataset.t, t = L ? loud : rest[c.dataset.t]; if (L) { c.classList.add('loud'); c.style.cssText = inkOf(p.id); }
+    const w = Math.min(innerWidth * .84, clamp(t.length * (L ? 470 : 255) / (H - 40) + 40, L ? 270 : 220, 560)); c.style.width = w + 'px'; fill(c, t, w - 40, H - 40, L ? 34 : 20); });
   cards.forEach((a, i) => { a.onclick = e => { e.preventDefault(); e.stopPropagation(); if (!moved) box.open(p.photos, i, k => cards[k], { from: 'map' }); }; });
   if (!calm.matches) [...strip.children].slice(0, 7).forEach((a, i) => a.animate([{ opacity: 0, transform: 'translateX(40px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 120 + i * 45, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' }));
-  const i = places.indexOf(p), k = places.length; $('[data-a=prev]', sheet).onclick = () => go(places[(i + k - 1) % k].id, true); $('[data-a=next]', sheet).onclick = () => go(places[(i + 1) % k].id, true);
+  const i = places.indexOf(p), k = places.length; $('[data-a=prev]', sheet).onclick = () => go(places[(i + k - 1) % k].id, true); $('[data-a=next]', sheet).onclick = () => go(places[(i + 1) % k].id, true); $('[data-a=close]', sheet).onclick = shut;
 }
 let moved = false, sd; // drag the strip with a mouse; touch scrolls it natively
 strip.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; sd = { x: e.clientX, s: strip.scrollLeft, v: 0, l: e.clientX, t: e.timeStamp }; moved = false; });
 addEventListener('pointermove', e => { if (!sd) return; const dx = e.clientX - sd.x; if (Math.abs(dx) > 5) { moved = true; strip.style.scrollSnapType = 'none'; } if (moved) { strip.scrollLeft = sd.s - dx; sd.v = .7 * sd.v + .3 * (sd.l - e.clientX) / Math.max(1, e.timeStamp - sd.t); sd.l = e.clientX; sd.t = e.timeStamp; } });
 addEventListener('pointerup', () => { if (!sd) return; let v = sd.v * 16; sd = null; const roll = () => { if (Math.abs(v) < .3 || sd) { strip.style.scrollSnapType = ''; return; } strip.scrollLeft += v; v *= .94; requestAnimationFrame(roll); }; if (moved) roll(); setTimeout(() => moved = false); });
 strip.addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); strip.scrollLeft += e.deltaY; } }, { passive: false });
-addEventListener('keydown', e => { if (live && open && !box.isOpen && e.key === 'Escape') go('map', true); if (live && tour.live && e.key === 'Escape') go('map', true); });
+addEventListener('keydown', e => { if (live && open && !box.isOpen && e.key === 'Escape') shut(); if (live && tour.live && e.key === 'Escape') go('map', true); });
 
 let making; // the map builds itself behind the slideshow, so it is ready when you ask for it
 const make = () => making ??= (async () => { worldWater = (await json('map/world.json')).water.features; await build(); if (!map.loaded()) await new Promise(r => { map.once('load', r); setTimeout(r, 6000); });
@@ -186,12 +190,12 @@ export default {
   pin(id) { const n = nodes.find(n => n.p.id === id); if (!n || n.folded || n.a.style.display === 'none') return; const r = n.a.children[1].getBoundingClientRect(); return r.width ? { el: n.a, rect: r, photo: n.p.photos.find(q => q.id === n.p.cover) || n.p.photos[0] } : null; },
   visible() { return nodes.filter(n => !n.folded && n.a.style.display !== 'none').map(n => n.p.id); },
   async enter(id) {
-    live = true; const p = id && placeOf(id), fresh = !map, was = tour.live; endTour(); root.classList.remove('warm'); await make(); map.resize();
+    const back = !live, hold = stay; stay = false; live = true; const p = id && placeOf(id), fresh = !map, was = tour.live; endTour(); root.classList.remove('warm'); await make(); if (back) map.resize();
     if (!live) return; if (id === 'tour') return begin(); if (was && !p) { const f = frameFor(placeOf(last)); fly({ ...f, padding: { top: 0, left: 0, right: 0, bottom: 0 }, duration: 1800 }); return; }
     if (p === open && !fresh) return; const hand = quiet; quiet = false; const had = open; show(p || null);
     const pad = { top: 60, left: 0, right: 0, bottom: p ? sheet.offsetHeight : 0 };
     if (p) { if (hand) map.easeTo({ padding: pad, duration: 400 }); else fly({ center: p.at, zoom: p.z, padding: pad, duration: fresh && !had ? 2200 : 2400 }); }
-    else if (had && map.getZoom() > 7.2) { const h = home(); if (h.bounds) { const c = map.cameraForBounds(h.bounds, { padding: h.fitBoundsOptions.padding }); fly({ center: had.at, zoom: 4.4, padding: pad, duration: 1500 }); } else fly({ center: had.at, zoom: 3.6, padding: pad, duration: 1500 }); }
+    else if (had && !hold && map.getZoom() > 7.2) { const h = home(); if (h.bounds) { const c = map.cameraForBounds(h.bounds, { padding: h.fitBoundsOptions.padding }); fly({ center: had.at, zoom: 4.4, padding: pad, duration: 1500 }); } else fly({ center: had.at, zoom: 3.6, padding: pad, duration: 1500 }); }
     map.triggerRepaint();
   },
   leave() { live = false; endTour(); if (box.isOpen) box.close(); if (open) { show(null); } } };

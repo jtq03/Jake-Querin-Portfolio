@@ -1,7 +1,6 @@
 // One photo at a time. Grows out of the thumbnail you pressed and shrinks back into it.
 import { $, el, clamp, calm } from './util.js';
 import { note } from './notes.js';
-import { write, wrap } from './hand.js';
 const root = $('#box'), track = $('.track', root), cap = $('.t', root), where = $('.where', root), every = $('.all', root), words = $('.words', root); let own, noted, source, wt;
 let L, i, at, off = 0, z = { s: 1, x: 0, y: 0 }, cells = new Map(), isOpen = false, pts = new Map(), g = null, from;
 const EASE = 'cubic-bezier(.32,.72,0,1)';
@@ -26,8 +25,8 @@ function place(ms = 0) {
   }
 }
 function info() { const p = L[i]; cap.textContent = p.label; where.hidden = !p.pinned; where.href = '#' + (p.place || 'map'); where.hidden ||= source === 'map'; every.hidden = !p.place || source === 'gallery';
-  clearTimeout(wt); words.stopWriting?.(); words.replaceChildren(); const t = p.key && note(p.key); if (!t) return;
-  wt = setTimeout(() => { if (!isOpen) return; if (t.length > 160) { words.innerHTML = '<p class="long"></p>'; words.firstChild.textContent = t; return; } let s = innerWidth > 760 ? 24 : 18, l = wrap(t, words.clientWidth, s); while (l.length > 2 && s > 12) l = wrap(t, words.clientWidth, --s); write(words, l.map(x => ({ text: x, size: s, lead: .32 })), { within: 500 + t.length * 16, label: t }); }, 380); }
+  clearTimeout(wt); words.replaceChildren(); const t = p.key && note(p.key); if (!t) return;
+  wt = setTimeout(() => { if (!isOpen) return; words.innerHTML = '<p class="long"></p>'; words.firstChild.textContent = t; }, 200); }
 function go(d, ms = 340) { const n = clamp(i + d, 0, L.length - 1); i = n; z = { s: 1, x: 0, y: 0 }; off = 0; info(); place(ms); }
 function bound() { const f = fit(L[i]), mx = Math.max(0, (f.w * z.s - innerWidth) / 2), my = Math.max(0, (f.h * z.s - innerHeight) / 2), cx = f.x + f.w * z.s / 2 + z.x - innerWidth / 2, cy = f.y + f.h * z.s / 2 + z.y - innerHeight / 2; z.x -= cx - clamp(cx, -mx, mx); z.y -= cy - clamp(cy, -my, my); if (z.s <= 1.02) z = { s: 1, x: 0, y: 0 }; }
 function zoom(s, px, py) { const f = fit(L[i]), k = s / z.s; z.x = px - f.x - (px - f.x - z.x) * k; z.y = py - f.y - (py - f.y - z.y) * k; z.s = s; }
@@ -47,11 +46,11 @@ function grow(on) {
   return c.animate(on ? [small, big] : [big, small], { duration: on ? 380 : 300, easing: EASE, fill: on ? 'none' : 'forwards' }).finished.finally(() => t.style.visibility = '');
 }
 async function close() {
-  if (!isOpen) return; isOpen = false; clearTimeout(wt); words.stopWriting?.(); words.replaceChildren(); root.classList.remove('on');
+  if (!isOpen) return; isOpen = false; clearTimeout(wt); words.replaceChildren(); root.classList.remove('on');
   cells.forEach((c, n) => n !== i && c.remove()); await grow(false).catch(() => {});
   root.hidden = true; document.documentElement.style.overflow = ''; from?.focus?.({ preventScroll: true });
 }
-root.addEventListener('click', e => { const a = e.target.closest('[data-a]')?.dataset.a; if (a === 'close') close(); if (a === 'prev') go(-1); if (a === 'next') go(1); if (e.target.closest('.where,.all')) { if (e.target.closest('.all')) box.wanted = L[i]; words.stopWriting?.(); isOpen = false; root.hidden = true; root.classList.remove('on'); document.documentElement.style.overflow = ''; } });
+root.addEventListener('click', e => { const a = e.target.closest('[data-a]')?.dataset.a; if (a === 'close') close(); if (a === 'prev') go(-1); if (a === 'next') go(1); if (e.target.closest('.where,.all')) { if (e.target.closest('.all')) box.wanted = L[i]; isOpen = false; root.hidden = true; root.classList.remove('on'); document.documentElement.style.overflow = ''; } });
 addEventListener('keydown', e => { if (!isOpen) return; e.stopImmediatePropagation(); if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') go(-1, 260); if (e.key === 'ArrowRight') go(1, 260);
   if (e.key === 'Tab') { const f = [...root.querySelectorAll('a:not([hidden]),button')].filter(n => n.offsetParent), k = f.indexOf(document.activeElement), n = (k + (e.shiftKey ? -1 : 1) + f.length) % f.length; e.preventDefault(); f[n].focus(); } }, true);
 root.addEventListener('wheel', e => { e.preventDefault(); zoom(clamp(z.s * Math.exp(-e.deltaY * (e.ctrlKey ? .012 : .0022)), 1, 5), e.clientX, e.clientY); bound(); place(); }, { passive: false });

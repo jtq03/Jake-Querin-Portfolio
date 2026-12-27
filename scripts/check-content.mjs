@@ -35,6 +35,7 @@ for (const [, f] of fs.readFileSync(at('index.html'), 'utf8').matchAll(/(?:src|h
 
 const notes = [...fs.readFileSync(at('content/notes.txt'), 'utf8').matchAll(/^\[(.+)\]\s*$/gm)].map(m => m[1]);
 for (const n of notes) if (n.includes('/') && !n.startsWith('about/') && !byId.has(n)) errs.push(`notes.txt: no photo ${n}`);
+for (const part of fs.readFileSync(at('content/notes.txt'), 'utf8').split(/^(?=\[.+\]\s*$)/m)) if ((part.match(/^!\s/gm) || []).length > 1) errs.push(`notes.txt: ${part.split('\n')[0]} has more than one callout`);
 if (site.emailIsPlaceholder) warn.push('no email on the About page yet');
 warn.forEach(w => console.log('warn:', w)); errs.forEach(e => console.error('error:', e));
 if (errs.length) process.exit(1);
