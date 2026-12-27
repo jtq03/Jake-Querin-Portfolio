@@ -1,5 +1,6 @@
 # Everything personal on the site. Write under a [heading].
 # Places: leave a blank line between thoughts. Each one becomes its own note. The first is the opening line.
+# Start one note with "! " to turn it into a poster. One per place at most, and most places should have none.
 # Places with no photos yet can sit here too. Their notes show up once an album with the same name is added.
 # To tie a note to one photo, add a heading like [oslo/dsc01683].
 
@@ -45,7 +46,7 @@ It reminded me of mountain towns like Banff, mixed with the French countryside a
 
 When we got there it was pretty cloudy and overcast, and I was really worried about it. Then I went through the photos after and saw how amazing that cloudiness made them look.
 
-We were exhausted. We hiked for hours. My asthma did not appreciate any of it. It was some of the most fun I've ever had.
+! We were exhausted. We hiked for hours. My asthma did not appreciate any of it. It was some of the most fun I've ever had.
 
 That hike is what took us from people who had just met to good friends.
 
@@ -125,7 +126,7 @@ My entire building was exchange students. Some were coincidentally from very clo
 
 I miss it constantly, and I'd love to go back and live there. But I know it wouldn't be the same without the people I spent that time with.
 
-Also, I love cardamom buns. They're my favourite thing ever, and I miss them so much lol
+! Also, I love cardamom buns. They're my favourite thing ever, and I miss them so much lol
 
 [oslo]
 Oslo was the first moment where I would know if I made the right choice or not.
@@ -134,7 +135,7 @@ I flew into Oslo when I was moving to Sweden for school. I couldn't have been mo
 
 I'd spent pretty much my entire undergrad dreaming about what my exchange would look like.
 
-I knew I was in the right spot the second I got there.
+! I knew I was in the right spot the second I got there.
 
 I just got such a sense that the people who lived there felt happy and looked after. They didn't have the stress that so many people in North America have.
 
@@ -162,7 +163,7 @@ It's a beautiful city, nestled right in between so many mountains. Switzerland i
 
 Some of my favourite memories are eating fondue on the water late at night, and having Swiss people come up and teach us the authentic way to eat it.
 
-They didn't speak English, and none of us speak fluent French, so it was our broken Quebecois French with their Swiss French. We made it work.
+! They didn't speak English, and none of us speak fluent French, so it was our broken Quebecois French with their Swiss French. We made it work.
 
 Geneva was also our home base for Chamonix. All we knew was we wanted to do a hike, so we just decided, let's do that, and booked it.
 

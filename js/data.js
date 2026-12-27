@@ -19,6 +19,7 @@ const hide = new Set(atlas.hide), turn = new Map(shots.map((p, i) => [p, i]));
 export const places = atlas.places.map(a => ({ id: a.id, cover: a.cover, label: a.label, short: a.name, at: a.at, z: a.z, area: a.area,
   photos: a.albums.flatMap(k => album.get(k) || []).filter(p => !hide.has(p.id)).sort((p, q) => turn.get(p) - turn.get(q)).map(p => ({ // oldest first
     id: p.id, key: p.id, sm: `${ROOT}thumbs/${p.id}.webp`, lg: `${ROOT}photos/${p.id}.webp`, r: p.w / p.h, place: a.id, pinned: !!a.at, label: a.label })) }));
+export const inkOf = id => { const n = Math.max(0, places.findIndex(p => p.id === id)), v = INK[INKS[(n * 3 + (n >> 2)) % 4]]; return `--c:${v[0]};--on:${v[1]}`; }; // posters
 export const mapped = places.filter(p => p.at);
 export const photos = places.flatMap(p => p.photos);
 export const placeOf = id => places.find(p => p.id === id);

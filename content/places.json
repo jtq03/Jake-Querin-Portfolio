@@ -1,5 +1,5 @@
 {
- "_readme": "One entry per place. Every album listed under a place is shown together. `at` is the town centre, never where a photo was taken. `z` is how close the map flies in. `area` is the map file it uses. Places without `at` show in the gallery and slideshow but not on the map. `hide` holds spare edits of a shot that is already shown.",
+ "_readme": "One entry per place. Every album listed under a place is shown together. `at` is the town centre, or a public business when the photos are of one. Never use it for a home or where a photo was taken. `z` is how close the map flies in. `area` is the map file it uses. Places without `at` show in the gallery and slideshow but not on the map. `hide` holds spare edits of a shot that is already shown.",
  "places": [
   { "id": "lake-como", "name": "Lake Como", "label": "Lake Como, Italy", "albums": ["lake-como", "new-edit-como"], "at": [9.24, 45.99], "z": 10.2, "area": "lake-como", "cover": "new-edit-como/dsc04196" },
   { "id": "chamonix", "name": "Chamonix", "label": "Chamonix, France", "albums": ["chamonix"], "at": [6.87, 45.925], "z": 10.9, "area": "chamonix", "cover": "chamonix/dsc02835" },
@@ -11,15 +11,15 @@
   { "id": "gothenburg", "name": "Gothenburg", "label": "Gothenburg, Sweden", "albums": ["gothenburg", "branno-island"], "at": [11.96, 57.7], "z": 11, "area": "gothenburg", "cover": "gothenburg/dsc02014" },
   { "id": "geneva", "name": "Geneva", "label": "Geneva, Switzerland", "albums": ["geneva"], "at": [6.145, 46.205], "z": 11.6, "area": "geneva", "cover": "geneva/dsc02602" },
   { "id": "milan", "name": "Milan", "label": "Milan, Italy", "albums": ["milan"], "at": [9.19, 45.464], "z": 12, "area": "milan", "cover": "milan/dsc03997" },
-  { "id": "banff", "name": "Banff", "label": "Banff, Alberta", "albums": ["jake-banff"], "at": [-116.0, 51.35], "z": 9.8, "area": "banff", "cover": "jake-banff/dsc00957" },
-  { "id": "vancouver", "name": "Vancouver", "label": "Vancouver, British Columbia", "albums": ["vancouver-march-2026"], "at": [-123.12, 49.283], "z": 11.4, "area": "vancouver", "cover": "vancouver-march-2026/dsc06442" },
+  { "id": "banff", "name": "Banff", "label": "Banff, AB, Canada", "albums": ["jake-banff"], "at": [-116.0, 51.35], "z": 9.8, "area": "banff", "cover": "jake-banff/dsc00957" },
+  { "id": "vancouver", "name": "Vancouver", "label": "Vancouver, BC, Canada", "albums": ["vancouver-march-2026"], "at": [-123.12, 49.283], "z": 11.4, "area": "vancouver", "cover": "vancouver-march-2026/dsc06442" },
   { "id": "costa-rica", "name": "Costa Rica", "label": "Costa Rica", "albums": ["costa-rica"], "at": [-84.1, 9.95], "z": 9.4, "area": "costa-rica", "cover": "costa-rica/dsc06562" },
   { "id": "ven", "name": "Ven", "label": "Ven, Sweden", "albums": ["ven-island"], "at": [12.695, 55.905], "z": 11.8, "area": "oresund", "cover": "ven-island/dsc02332" },
   { "id": "lund", "name": "Lund", "label": "Lund, Sweden", "albums": ["lund"], "at": [13.193, 55.704], "z": 12.4, "area": "oresund", "cover": "lund/dsc03146" },
   { "id": "kivik", "name": "Kivik", "label": "Kivik, Sweden", "albums": ["kivik"], "at": [14.228, 55.688], "z": 11.4, "area": "kivik", "cover": "kivik/dsc03115" },
-  { "id": "porsche", "name": "Porsche", "label": "Porsche, Kitchener", "albums": ["porsche-kitchener"], "cover": "porsche-kitchener/dsc06772" },
-  { "id": "jeep", "name": "Jeep", "label": "Jeep", "albums": ["brute-jeep"], "cover": "brute-jeep/dsc04874" },
-  { "id": "dogs", "name": "Dogs", "label": "Dogs", "albums": ["my-dogs", "bernese"], "cover": "my-dogs/dsc06402" }
+  { "id": "porsche", "name": "Porsche", "label": "Porsche, Kitchener", "albums": ["porsche-kitchener"], "at": [-80.4318, 43.4747], "z": 12, "area": "kitchener", "cover": "porsche-kitchener/dsc06772" },
+  { "id": "jeep", "name": "Brute Jeeps", "label": "Brute Jeeps, Malmö", "albums": ["brute-jeep"], "at": [13.0006, 55.6071], "z": 13.2, "area": "oresund", "cover": "brute-jeep/dsc04874" },
+  { "id": "dogs", "name": "Dogs!", "label": "Dogs!", "albums": ["my-dogs", "bernese"], "at": [-80.4925, 43.4516], "z": 12, "area": "kitchener", "cover": "my-dogs/dsc06402" }
  ],
  "hide": [
   "bergen/dsc03291",
