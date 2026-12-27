@@ -1,6 +1,6 @@
 # Jake Querin
 
-Jake's portfolio: photography on one side, design work on the other. Plain HTML, CSS and JavaScript modules with no build step. Live at https://jtq03.github.io/jakequerin-os/
+Jake's portfolio: photography on one side, design work on the other. Plain HTML, CSS and JavaScript modules with no build step. Live at https://jtq03.github.io/Jake-Querin-Portfolio/
 
 ```sh
 npm run dev     # http://localhost:4173
